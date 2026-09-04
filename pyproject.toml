@@ -1,0 +1,43 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "splatty"
+version = "0.1.0"
+description = "Python client for Splatty. Captures exceptions and logs and ships them over the envelope protocol."
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [{ name = "Alex Koval", email = "al3xander.koval@gmail.com" }]
+requires-python = ">=3.10"
+keywords = ["splatty", "error-tracking", "logging", "observability"]
+classifiers = [
+  "Development Status :: 4 - Beta",
+  "Intended Audience :: Developers",
+  "Operating System :: OS Independent",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.10",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Programming Language :: Python :: 3.13",
+  "Programming Language :: Python :: 3.14",
+  "Topic :: Software Development :: Debuggers",
+  "Topic :: System :: Logging",
+  "Topic :: System :: Monitoring",
+]
+dependencies = []
+
+[project.urls]
+Homepage = "https://github.com/splatty-hq/splatty-python"
+Repository = "https://github.com/splatty-hq/splatty-python"
+Changelog = "https://github.com/splatty-hq/splatty-python/blob/master/CHANGELOG.md"
+
+[dependency-groups]
+dev = ["pytest>=8"]
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/splatty"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
